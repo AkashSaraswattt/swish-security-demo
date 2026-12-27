@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No cleartext. TLS to the local demo backend is verified against the pinned self-signed demo certificate (public cert only) plus the system roots. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/demo_backend_cert" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

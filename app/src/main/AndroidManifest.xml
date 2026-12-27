@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Voice search only: requested at runtime when the mic button is tapped. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <queries>
+        <intent><action android:name="android.speech.RecognitionService" /></intent>
+        <package android:name="com.lbe.parallel" />
+        <package android:name="com.lbe.parallel.intl" />
+        <package android:name="com.excelliance.dualaid" />
+        <package android:name="com.ludashi.dualspace" />
+        <package android:name="io.va.exposed" />
+        <package android:name="com.waxmoon.ma.gp" />
+        <package android:name="com.parallel.space.lite" />
+        <package android:name="com.polestar.super.clone" />
+        <package android:name="com.excean.maiqian" />
+    </queries>
+    <!-- allowBackup=false: the registration record and identity must never be restored onto another device. -->
+    <application android:name=".DemoApp" android:icon="@mipmap/ic_swish" android:roundIcon="@mipmap/ic_swish_round" android:label="Swish Security Demo" android:allowBackup="false" android:networkSecurityConfig="@xml/network_security_config"
+        android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+        <!-- The ONLY launcher entry. Transparent: no UI unless the network fails. -->
+        <activity android:name="com.swishapp.anticlone.gateway.GatewayActivity" android:exported="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- Not exported: cannot be started by other apps or adb shell; MainAppActivity also self-guards. -->
+        <activity android:name=".MainAppActivity" android:exported="false" />
+        <activity android:name="com.swishapp.anticlone.gateway.UnsupportedInstanceActivity" android:exported="false"
+            android:excludeFromRecents="true" />
+    </application>
+</manifest>

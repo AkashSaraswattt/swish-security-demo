@@ -1,0 +1,11 @@
+build/
+.gradle/
+local.properties
+*.apk
+*.keystore
+*.jks
+attest-evidence.jsonl
+backend/captures/
+evidence/
+evidence/
+backend/data/
